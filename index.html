@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>끼니숲 — 건강 레시피</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- HOME -->
+  <div class="screen active" id="screen-home">
+    <header>
+      <div class="eyebrow">오늘의 영양 균형</div>
+      <h1 class="brand">끼니<span>숲</span></h1>
+    </header>
+
+    <div class="today-card">
+      <svg class="ring-cluster" viewBox="0 0 88 88">
+        <circle cx="44" cy="44" r="38" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="8"/>
+        <circle id="ringCarb" cx="44" cy="44" r="38" fill="none" stroke="var(--carb)" stroke-width="8" stroke-dasharray="0 238.76" stroke-dashoffset="0" transform="rotate(-90 44 44)"/>
+        <circle id="ringProtein" cx="44" cy="44" r="38" fill="none" stroke="var(--protein)" stroke-width="8" stroke-dasharray="0 238.76" stroke-dashoffset="0" transform="rotate(-90 44 44)"/>
+        <circle id="ringFat" cx="44" cy="44" r="38" fill="none" stroke="var(--fat)" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 238.76" stroke-dashoffset="0" transform="rotate(-90 44 44)"/>
+      </svg>
+      <div class="today-info">
+        <div class="label">오늘 섭취</div>
+        <div class="kcal" id="kcalText">0 / 1500 kcal</div>
+        <div class="macro-legend">
+          <span><i class="dot" style="background:var(--carb)"></i>탄수</span>
+          <span><i class="dot" style="background:var(--protein)"></i>단백</span>
+          <span><i class="dot" style="background:var(--fat)"></i>지방</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="저칼로리">저칼로리</button>
+      <button class="chip" data-filter="고단백">고단백</button>
+      <button class="chip" data-filter="다이어트간식">다이어트 간식</button>
+      <button class="chip" data-filter="저탄수">저탄수</button>
+    </div>
+
+    <div class="section-head">
+      <h2>오늘의 추천</h2>
+      <span class="count" id="resultCount">5개 레시피</span>
+    </div>
+
+    <div class="recipe-list" id="recipeList"></div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div class="screen" id="screen-explore">
+    <header>
+      <div class="eyebrow">레시피 탐색</div>
+      <h1 class="brand">전체 <span>레시피</span></h1>
+    </header>
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="레시피 이름으로 검색">
+    </div>
+    <div class="tag-cloud" id="exploreTags">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="저칼로리">저칼로리</button>
+      <button class="chip" data-filter="고단백">고단백</button>
+      <button class="chip" data-filter="다이어트간식">다이어트 간식</button>
+      <button class="chip" data-filter="저탄수">저탄수</button>
+    </div>
+    <div class="section-head">
+      <h2>검색 결과</h2>
+      <span class="count" id="exploreCount">5개 레시피</span>
+    </div>
+    <div class="recipe-list" id="exploreList"></div>
+  </div>
+
+  <!-- LOG -->
+  <div class="screen" id="screen-log">
+    <header style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <div class="eyebrow" id="logDateLabel">오늘 · 6월 30일</div>
+        <h1 class="brand">식단 <span>기록</span></h1>
+      </div>
+      <button id="calendarToggleBtn" style="background:var(--paper); border:1px solid var(--line); border-radius:12px; width:40px; height:40px; font-size:16px; cursor:pointer;">📅</button>
+    </header>
+
+    <div class="week-strip" id="weekStrip"></div>
+    <div class="calendar-grid" id="calendarGrid" style="display:none;"></div>
+
+    <div class="log-summary">
+      <div class="sum-top">
+        <span style="font-size:12px; color:var(--ink-soft); font-weight:600;">섭취 칼로리</span>
+        <span class="num" id="logKcalNum">0 kcal</span>
+      </div>
+      <div class="mini-macro">
+        <div class="mm">
+          <div class="mm-label">탄수화물</div>
+          <div class="bar-track"><div class="bar-fill" id="logCarbBar" style="background:var(--carb); width:0%"></div></div>
+          <div class="mm-val" id="logCarbVal">0g</div>
+        </div>
+        <div class="mm">
+          <div class="mm-label">단백질</div>
+          <div class="bar-track"><div class="bar-fill" id="logProteinBar" style="background:var(--protein); width:0%"></div></div>
+          <div class="mm-val" id="logProteinVal">0g</div>
+        </div>
+        <div class="mm">
+          <div class="mm-label">지방</div>
+          <div class="bar-track"><div class="bar-fill" id="logFatBar" style="background:var(--fat); width:0%"></div></div>
+          <div class="mm-val" id="logFatVal">0g</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="logListTitle">오늘 먹은 음식</h2>
+    </div>
+    <div class="log-list" id="logList"></div>
+  </div>
+
+  <!-- MY -->
+  <div class="screen" id="screen-my">
+    <header>
+      <div class="eyebrow">마이페이지</div>
+      <h1 class="brand">내 <span>정보</span></h1>
+    </header>
+
+    <div class="profile-card">
+      <div class="profile-avatar">🌱</div>
+      <div class="profile-name" id="profileName">건강한 끼니 만들기</div>
+      <div class="profile-goal" id="profileGoal">목표: 체중 감량 · 일일 1,500 kcal</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat" id="statMeals" style="cursor:pointer;">
+        <div class="s-num" id="myStreak">0</div>
+        <div class="s-label">기록한 끼니</div>
+      </div>
+      <div class="stat" id="statFavs" style="cursor:pointer;">
+        <div class="s-num" id="myFavCount">0</div>
+        <div class="s-label">저장한 레시피</div>
+      </div>
+      <div class="stat">
+        <div class="s-num" id="myTargetWeight">68kg</div>
+        <div class="s-label">목표 체중</div>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>설정</h2></div>
+    <div class="menu-list">
+      <div class="menu-item" id="editProfileBtn"><span class="m-icon">🎯</span>목표 / 프로필 수정<span class="m-arrow">›</span></div>
+      <div class="menu-item"><span class="m-icon">🚫</span>식이 제한 관리<span class="m-arrow">›</span></div>
+      <div class="menu-item"><span class="m-icon">🔔</span>알림 설정<span class="m-arrow">›</span></div>
+      <div class="menu-item"><span class="m-icon">💬</span>고객센터<span class="m-arrow">›</span></div>
+    </div>
+  </div>
+
+  <nav class="bottom" id="bottomNav">
+    <button class="nav-item active" data-tab="home"><span class="nav-icon">🏠</span>홈</button>
+    <button class="nav-item" data-tab="explore"><span class="nav-icon">🔍</span>탐색</button>
+    <button class="nav-item" data-tab="log"><span class="nav-icon">📅</span>기록</button>
+    <button class="nav-item" data-tab="my"><span class="nav-icon">👤</span>마이</button>
+  </nav>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
